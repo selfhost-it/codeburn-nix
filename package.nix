@@ -19,13 +19,13 @@
 }:
 
 let
-  version = "0.9.28";
+  version = "0.9.29";
 
   src = fetchFromGitHub {
     owner = "getagentseal";
     repo = "codeburn";
     rev = "v${version}";
-    hash = "sha256-NwLg4QIaabmf5YiGsE+N9PNx3TuW6RZV+Yyj1/anr1Y=";
+    hash = "sha256-ErRuibxE+n7yxTdcJ/6KiGOhV83s1CcH9P33nJI5/Uw=";
   };
 
   # Since v0.9.16 the React web dashboard lives in `dash/` as a separate npm
@@ -36,7 +36,7 @@ let
   dashDeps = fetchNpmDeps {
     name = "codeburn-${version}-dash-npm-deps";
     src = "${src}/dash";
-    hash = "sha256-buwy6Tsmd1FmHwOYZI5LJbU+W3jEvm9tDZkth3G7AKE=";
+    hash = "sha256-tzD8NjeLMEyCrjXnfHY1RAPJP4r1sWr/YU0wH1iU1EA=";
   };
 
   # Since v0.9.4, `npm run build` invokes `node scripts/bundle-litellm.mjs`,
@@ -46,8 +46,8 @@ let
   # path. Pin to a specific commit (not `main`) for reproducibility — refresh
   # on bumps by updating `rev`, setting `hash = "";`, and rebuilding.
   litellmRaw = fetchurl {
-    url = "https://raw.githubusercontent.com/BerriAI/litellm/e58354f0554cb11b0ce2f042ff625957cded398f/model_prices_and_context_window.json";
-    hash = "sha256-+qQAQIEnwnqjI9KVRDifhaBqt3ZgqpELbW4w3EbzOqI=";
+    url = "https://raw.githubusercontent.com/BerriAI/litellm/314a659578c06eaf23b853ae382468c2479b141d/model_prices_and_context_window.json";
+    hash = "sha256-8VpnVOgLStNxAAK9BJkuVJNN1pBqf2cXr7HCuy1Tzmc=";
   };
 in
 buildNpmPackage {
@@ -56,7 +56,7 @@ buildNpmPackage {
 
   nodejs = nodejs_22;
 
-  npmDepsHash = "sha256-F/d/xn3COOdM0lpog66bo7xJT4GBwZbHKsyrKuKCdgY=";
+  npmDepsHash = "sha256-6wpzlGENp8TDGUB0xVBSgJ6+pemN/4S1wokC1yg035Y=";
 
   # Redirect bundle-litellm.mjs's runtime `fetch()` to read the vendored
   # snapshot from the Nix store. The `if (!res.ok)` check stays as a no-op
